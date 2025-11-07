@@ -1,0 +1,76 @@
+###################### Static Website Automation #####################
+
+We are using one server for this automation.
+
+1. Install Jenkins  
+2. Next, install Git  
+3. Then, install the HTTPD server
+
+### Installing Git
+```bash
+sudo yum install git -y
+-------------------------------------
+Start Jenkins Service
+Now start the Jenkins service on the server. Check whether Jenkins has started or not.
+-------------------------------------
+Make Jenkins User Passwordless (Add to sudoers)
+bash
+sudo visudo
+Add the following line to the file:
+
+bash
+jenkins ALL=(ALL) NOPASSWD: ALL
+Save and exit.
+------------------------------------
+Install HTTPD Server
+bash
+sudo yum install httpd -y
+Enable the HTTPD service:
+
+bash
+sudo systemctl enable httpd
+Change the permissions of the file/folder to allow Jenkins access:
+
+bash
+sudo chown -R jenkins:jenkins /var/www/html
+Initialize Git:
+
+bash
+git init
+------------------------------------
+Jenkins GUI Setup
+Log in to the Jenkins GUI and add Admin user details.
+
+Install plugins, mainly Freestyle and Git.
+
+Create a New Job
+Go to New Item
+
+Enter the job name
+
+Select Freestyle project
+
+Configure the Job
+Go to the job you just created
+
+Click Configure
+
+Select Git repository and add the following URL: your URL of GITHUB
+
+Specify the branch:
+
+Code
+*/main
+
+---------------------------------------------
+
+In the Execute Shell section, add the following:
+
+bash
+cd /var/www
+sudo rm -rf /var/www/html/*
+sudo git clone https://github.com/ramreddyRdev/httpddev.git /tmp/httpddev
+sudo mv /tmp/httpddev/* /var/www/html/
+sudo rm -rf /tmp/httpddev
+sudo systemctl restart httpd
+Click Apply and Save. Then click Build Now.
